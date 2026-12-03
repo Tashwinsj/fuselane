@@ -1,0 +1,11 @@
+{
+  "network": "ResNet-50",
+  "kernel": "3x3",
+  "note": "One representative 3x3 map from each residual stage. FLOPs are similar; layer1 has the largest activation.",
+  "layers": [
+    {"name": "layer1_3x3", "n": 1, "c": 64, "h": 56, "w": 56, "k": 64, "r": 3, "s": 3, "stride": 1, "pad": 1},
+    {"name": "layer2_3x3", "n": 1, "c": 128, "h": 28, "w": 28, "k": 128, "r": 3, "s": 3, "stride": 1, "pad": 1},
+    {"name": "layer3_3x3", "n": 1, "c": 256, "h": 14, "w": 14, "k": 256, "r": 3, "s": 3, "stride": 1, "pad": 1},
+    {"name": "layer4_3x3", "n": 1, "c": 512, "h": 7, "w": 7, "k": 512, "r": 3, "s": 3, "stride": 1, "pad": 1}
+  ]
+}
