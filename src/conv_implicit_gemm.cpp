@@ -9,6 +9,11 @@ constexpr int kTileM = 8;
 constexpr int kTileN = 8;
 constexpr int kTileK = 16;
 
+// GEMM is output channels by N*P*Q, reduced over C*R*S. The input window is
+// indexed from the output pixel, so the im2col matrix is never stored.
+// The reduction walks (c, r, s), matching conv_naive, which keeps the FP32
+// results identical. The fused path applies relu(acc + bias) + residual here,
+// at the store, rather than in a second pass over the output.
 void conv_implicit_gemm_impl(const float* input, const float* filter, const float* bias,
                              const float* residual, float* output, const ConvParams& p, bool fused) {
   const int P = output_h(p);

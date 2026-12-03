@@ -4,6 +4,10 @@
 
 namespace fuselane {
 
+// Backward walks from the last layer to the first. Compute is sequential.
+// All-reduce of layer i starts at max(that layer's compute end, the comm
+// cursor), so it overlaps backward of layer i-1. Layer 0's all-reduce stays
+// after its compute.
 std::vector<StreamInterval> schedule_backward(const std::vector<LayerCost>& layers) {
   std::vector<StreamInterval> intervals;
   intervals.reserve(layers.size() * 2);
